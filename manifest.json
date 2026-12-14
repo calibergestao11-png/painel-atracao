@@ -1,0 +1,22 @@
+{
+  "name": "Painel de Controladoria Pós-Vendas",
+  "short_name": "Pós-Vendas",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#13204a",
+  "theme_color": "#13204a",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

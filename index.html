@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel de Controladoria Pós-Vendas</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#13204a">
+<style>
+  html, body { margin: 0; height: 100%; background: #13204a; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #13204a; }
+  #aviso { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #9aa4c2;
+           font: 14px "Segoe UI", Roboto, Arial, sans-serif; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="aviso">Carregando o Painel de Controladoria…</div>
+<iframe id="app" title="Painel de Controladoria Pós-Vendas" allow="clipboard-write; fullscreen"></iframe>
+<script>
+  // Painel de metas x realizado (Apps Script). Os dados ficam no Apps Script; este site só exibe o painel.
+  var EXEC = 'https://script.google.com/macros/s/AKfycbyfSLxSwxEkHqNMg9koiBduwpqyMHq1QEkK6hP4dahAz_KMd2xKbk-aoDgw0Z_uRzHx/exec';
+  var app = document.getElementById('app');
+  // iPhone/iPad: o iOS bloqueia o Google dentro de moldura (iframe); abre o painel direto.
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) { app.remove(); location.replace(EXEC); }
+  else {
+    app.src = EXEC;
+    app.addEventListener('load', function () { var a = document.getElementById('aviso'); if (a) a.remove(); });
+    // se não carregar em 20 s, oferece abrir direto
+    setTimeout(function () { var a = document.getElementById('aviso'); if (a) { a.style.pointerEvents = 'auto';
+      a.innerHTML = '<a href="' + EXEC + '" style="color:#d9a404">Não carregou? Toque aqui para abrir o painel</a>'; } }, 20000);
+  }
+</script>
+</body>
+</html>
